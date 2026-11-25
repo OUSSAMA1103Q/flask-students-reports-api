@@ -8,6 +8,10 @@ __pycache__/
 # Secrets
 .env
 
+# Database files
+instance/
+*.db
+
 # OS / editor files
 .DS_Store
 Thumbs.db

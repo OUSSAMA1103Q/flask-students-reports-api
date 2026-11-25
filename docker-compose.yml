@@ -5,5 +5,14 @@ services:
     container_name: student-api
     ports:
       - "5000:5000"
-    command: gunicorn --bind 0.0.0.0:5000 --access-logfile - app1:app
+    environment:
+      # Four slashes = absolute path /app/data/data.db inside the container.
+      - DATABASE_URL=sqlite:////app/data/data.db
+    command: sh -c "mkdir -p /app/data && gunicorn --bind 0.0.0.0:5000 --access-logfile - app:app"
+    volumes:
+      # Named volume -> survives 'docker compose restart' and 'down' (without -v).
+      - student_data:/app/data
     restart: unless-stopped
+
+volumes:
+  student_data:
