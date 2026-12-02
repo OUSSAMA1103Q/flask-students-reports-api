@@ -7,6 +7,7 @@ from db import db
 # Importing the models registers the two tables with SQLAlchemy.
 from models import ReportModel, StudentModel  # noqa: F401
 from resources.report import blp as ReportBlueprint
+from resources.research_project import blp as ResearchProjectBlueprint
 from resources.student import blp as StudentBlueprint
 
 app = Flask(__name__)
@@ -35,6 +36,7 @@ with app.app_context():
 # --- Register the blueprints --------------------------------------------
 api = Api(app)
 api.register_blueprint(StudentBlueprint)
+api.register_blueprint(ResearchProjectBlueprint)
 api.register_blueprint(ReportBlueprint)
 
 

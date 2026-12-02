@@ -2,31 +2,18 @@ from db import db
 
 
 class ReportModel(db.Model):
-    __tablename__ = "reports"
+    __tablename__ = "reports"   #Sets the SQL table name to reports.
 
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    title = db.Column(db.String(120), nullable=False)
-    type = db.Column(db.String(80), nullable=False)
-    student_id = db.Column(
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(80), unique=False, nullable=False)
+    type = db.Column(db.String(20), unique=False, nullable=False)
+
+    # A report now belongs to exactly one RESEARCH PROJECT (1,1 on the report
+    # side), not to a student. nullable=False is what enforces that "exactly one".
+    project_id = db.Column(
         db.Integer,
-        db.ForeignKey("students.id"),
+        db.ForeignKey("research_projects.id"),
+        unique=False,
         nullable=False,
     )
-
-    # The student this report belongs to (the other side of the relationship).
-    student = db.relationship("StudentModel", back_populates="reports")
-
-    # No two reports may share the same title + type for the same student.
-    __table_args__ = (
-        db.UniqueConstraint(
-            "title", "type", "student_id", name="uq_report_title_type_student"
-        ),
-    )
-
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "title": self.title,
-            "type": self.type,
-            "student_id": self.student_id,
-        }
+    project = db.relationship("ResearchProjectModel", back_populates="reports")
